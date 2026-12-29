@@ -4,6 +4,12 @@ It shows how to create a web application that allows users to view quotes from t
 
 Online demo: https://htmx.dataflix.app
 
+## Recap (2023)
+
+- **27/09/2023**: repository created with the Express server and the HTMX page.
+- **28/09/2023**: improvements and fixes, then the README with the online demo link.
+- **Status**: inactive, no commits since 28/09/2023.
+
 ## What is HTMX?
 
 htmx is the HTML extension syntax that replaces JavaScript with simple markup. It could change the course of web development.
@@ -13,7 +19,7 @@ htmx gives you access to AJAX, CSS Transitions, WebSockets and Server Sent Event
 htmx is small (~14k min.gz’d), dependency-free, extendable, IE11 compatible & has reduced code base sizes by 67% when compared with react
 
 ## Recommendations
-The [book](ttps://www.amazon.com/Hypermedia-Systems-Carson-Gross-ebook/dp/B0CC315VJK) Hypermedia Systems: a book on how to build Hypermedia-Driven Applications using htmx & more: https://www.amazon.com/Hypermedia-Systems-Carson-Gross-ebook/dp/B0CC315VJK 
+The [book](https://www.amazon.com/Hypermedia-Systems-Carson-Gross-ebook/dp/B0CC315VJK) Hypermedia Systems: a book on how to build Hypermedia-Driven Applications using htmx & more: https://www.amazon.com/Hypermedia-Systems-Carson-Gross-ebook/dp/B0CC315VJK 
 
 ![Hypermedia Systems](https://htmx.org/img/hypermedia-systems.png)
 
@@ -23,7 +29,8 @@ ExpressJS is a NodeJS library that provides a framework for creating RESTful web
 
 ## Requirements
 
-To run this example, you will need to have NodeJS and npm installed. 
+To run this example, you will need to have NodeJS and npm installed. Use Node 18 or newer: the `/color` route
+calls the global `fetch`.
 
 * NodeJS: https://nodejs.org/
 
@@ -34,8 +41,25 @@ Once you have NodeJS and npm installed, you can run the example by following the
 1. Clone the repository
 2. $ cd /path
 3. $ npm install
-4. $ node index.js
+4. $ npm start (or node index.js)
 5. open http://localhost:3000
+
+## Routes
+
+The server (`index.js`, port 3000) serves `public/` and these routes, which the page polls with `hx-get` and
+`hx-trigger`:
+
+| Route          | Returns                                         | Page refresh |
+| -------------- | ----------------------------------------------- | ------------ |
+| `/date`        | current date and time                           | every 1 s    |
+| `/lotr`        | random Lord of the Rings quote                  | every 20 s   |
+| `/prompt`      | random prompt for AI image generation           | every 5 s    |
+| `/color`       | random color from the Colr API                  | every 5 s    |
+| `/new-content` | random spelling of Spinoza's name               | on click     |
+
+## Stack
+
+Node.js · Express 4 · `cors` · HTMX (in `public/index.html`) · `random-lotr-movie-quote` · `promptmaker`.
 
 ### Quotes from the Lord of the Rings movie
 
@@ -48,35 +72,6 @@ The example uses the [promptmaker](https://github.com/zeke/promptmaker) API to g
 ### Colors
 
 I used the wonderful API from [Colr](https://www.colr.org/api.html)
-
-## How to run the example
-
-To run the example, you will need to have NodeJS and npm installed. Then, run the following commands:
-
-``
-git clone https://github.com/diogo-karma/example-htmx-node-express
-`` 
-
-2. Change to the directory of the cloned repository:
-
-``
-cd example-htmx-node
-``
-
-3. Install the dependencies:
-
-``
-npm install
-``
-
-4. Start the server:
-
-``
-node index.js
-``
-
-This will start the server on port 3000. You can access the application in your browser at http://localhost:3000.
-
 
 ## Thanks
 
